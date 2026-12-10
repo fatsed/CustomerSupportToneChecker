@@ -1,209 +1,71 @@
 # Persian Customer Support Tone Checker
 
-A machine learning project for classifying the tone of Persian customer support messages.
+I developed this project for a university course to explore how machine learning can be used to classify the tone of Persian customer support messages.
 
-The system predicts one of three tone categories:
-
-- `polite`
-- `semi_polite`
-- `impolite`
-
-This project was developed as a university coursework project to practise Persian text preprocessing, TF-IDF feature extraction, machine learning classification, model evaluation, and interface development with Gradio.
-
-## Project Overview
-
-Customer support messages can express different levels of politeness. The goal of this project is to build a simple NLP pipeline that processes Persian messages and predicts their tone.
-
-The project includes:
-
-- A small Persian customer support dataset
-- Persian text preprocessing
-- TF-IDF feature extraction
-- Training and comparison of multiple classifiers
-- Model evaluation
-- Saved models for reuse
-- A Gradio interface for testing new messages
-- Optional Hugging Face API comparison
-
-## Project Structure
-
-```text
-CustomerSupportToneChecker/
-├── dataset/
-│   └── tone_dataset.csv
-├── models/
-│   ├── tfidf_vectorizer.pkl
-│   ├── svm_linearsvc.pkl
-│   ├── logistic_regression.pkl
-│   ├── random_forest.pkl
-│   └── decision_tree.pkl
-├── notebooks/
-│   ├── 01_build_dataset.ipynb
-│   └── 02_tone_detection_api_ui.ipynb
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
-```
+The classifier distinguishes between polite, semi-polite and impolite messages. The project covers dataset preparation, Persian text preprocessing, model training, evaluation and a simple Gradio interface.
 
 ## Dataset
 
-The dataset is stored in:
+The [dataset](dataset/tone_dataset.csv) contains 300 Persian messages created for this coursework, with 100 examples in each class.
 
-```text
-dataset/tone_dataset.csv
-```
+| Label | Persian | Samples |
+| --- | --- | ---: |
+| Polite | مودبانه | 100 |
+| Semi-polite | نیمه‌مودبانه | 100 |
+| Impolite | غیرمودبانه | 100 |
 
-It contains 300 Persian customer support messages divided into three classes:
+These are educational examples, not messages collected from real customer support conversations.
 
-| Label | Description |
-|---|---|
-| `polite` | Polite and respectful messages |
-| `semi_polite` | Neutral or partly polite messages |
-| `impolite` | Impolite or demanding messages |
+## Method and results
 
-The dataset contains the following columns:
+The text is normalized and tokenized using Persian preprocessing tools, including Hazm. TF-IDF with unigrams and bigrams is used for feature extraction.
 
-- `id`: unique message identifier
-- `text`: Persian customer support message
-- `label`: tone category
+I compared four classifiers using a stratified 80/20 train-test split. The notebook records 240 training samples and 60 test samples.
 
-The dataset was created for educational purposes and is not intended to represent all real-world customer support conversations.
+| Model | Recorded accuracy (approx.) |
+| --- | ---: |
+| LinearSVC | 93% |
+| Logistic Regression | 93% |
+| Random Forest | 88% |
+| Decision Tree | 80% |
 
-## Text Preprocessing
+The classification report for the best model records a macro F1-score of approximately 0.93. These results are limited to the small coursework dataset and do not establish performance on real customer messages.
 
-The preprocessing pipeline includes:
+## Running the project
 
-- Persian text normalization
-- Removal of digits and non-Persian characters
-- Tokenization
-- Stopword removal
-- Removal of very short tokens
-- Duplicate removal
-
-Stemming and lemmatization were not used because they may alter the structure or meaning of some Persian words.
-
-## Feature Extraction
-
-The project uses TF-IDF to convert processed text into numerical features.
-
-Main configuration:
-
-```python
-ngram_range=(1, 2)
-min_df=2
-max_features=5000
-sublinear_tf=True
-```
-
-## Machine Learning Models
-
-The following models were trained and compared:
-
-- LinearSVC
-- Logistic Regression
-- Random Forest
-- Decision Tree
-
-Approximate evaluation results:
-
-| Model | Accuracy | Macro F1 |
-|---|---:|---:|
-| LinearSVC | 0.93 | 0.93 |
-| Logistic Regression | 0.93 | 0.93 |
-| Random Forest | 0.88 | — |
-| Decision Tree | 0.80 | — |
-
-LinearSVC and Logistic Regression achieved the strongest results on the project dataset.
-
-## Gradio Interface
-
-The project includes a Gradio interface that supports:
-
-- Single-message prediction
-- Model selection
-- Comparison between trained models
-- Sample Persian messages
-- Right-to-left Persian text display
-- Optional Hugging Face API comparison
-
-The interface is available in:
-
-```text
-notebooks/02_tone_detection_api_ui.ipynb
-```
-
-## Installation
-
-Clone the repository:
+Clone the repository and install the dependencies in a Python virtual environment:
 
 ```bash
 git clone https://github.com/fatsed/CustomerSupportToneChecker.git
 cd CustomerSupportToneChecker
-```
-
-Create a virtual environment:
-
-```bash
 python -m venv .venv
 ```
 
-Activate it on Linux or macOS:
+Activate the environment on your operating system, then run:
 
 ```bash
-source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Activate it on Windows:
+Open the notebooks in Jupyter or Google Colab. The training notebook expects the working directory to be the `notebooks/` folder inside the cloned repository; adjust the paths if necessary.
 
-```bash
-.venv\Scripts\activate
-```
+- [01_build_dataset.ipynb](notebooks/01_build_dataset.ipynb) — dataset preparation.
+- [02_tone_detection_api_ui.ipynb](notebooks/02_tone_detection_api_ui.ipynb) — preprocessing, training, model comparison and the Gradio interface.
 
-Install the dependencies:
+Run the cells in order. The notebook also includes an optional Hugging Face API comparison. An API key is not required for the local classifiers; keep any key private and avoid sending confidential text to external services.
 
-```bash
-pip install -r requirements.txt
-```
+The dependencies are not version-pinned, so reproducing the original notebook outputs may require compatible library versions. Only load saved model files from trusted sources.
 
-## Usage
-
-Open the following notebook:
+## Project structure
 
 ```text
-notebooks/02_tone_detection_api_ui.ipynb
+dataset/       Persian message dataset
+models/        Saved classifiers and TF-IDF vectorizer
+notebooks/     Dataset preparation, training and interface
 ```
-
-Run the cells in order to load the dataset, preprocessing functions, saved models, and Gradio interface.
-
-The notebook can also be opened directly in Google Colab.
 
 ## Limitations
 
-This is an educational project and not a production-ready moderation system.
+Politeness can be subjective, especially for messages in the semi-polite category. The dataset is small, and the recorded evaluation uses only one train-test split. This project is intended for learning, not automated moderation or decisions about customers.
 
-Current limitations include:
-
-- The dataset contains only 300 messages.
-- The examples were created for coursework rather than collected from real customer support conversations.
-- The `semi_polite` class may overlap with the other two classes.
-- Evaluation was performed on a small test set.
-- Performance on real-world Persian messages may be lower.
-- The model should not be used for automated decisions without human review.
-
-## Technologies
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Hazm
-- Gradio
-- Joblib
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-
-## License
-
-This project is available under the MIT License.
+Licensed under the [MIT License](LICENSE).
