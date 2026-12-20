@@ -66,6 +66,8 @@ notebooks/     Dataset preparation, training and interface
 
 ## Limitations
 
-Politeness can be subjective, especially for messages in the semi-polite category. The dataset is small, and the recorded evaluation uses only one train-test split. This project is intended for learning, not automated moderation or decisions about customers.
+Politeness can be subjective, especially for messages in the semi-polite category. The dataset is small, and the recorded evaluation uses only one train-test split. The notebook also ranks models using the same test split, so the best-model score should be treated as exploratory rather than an independent estimate of generalization. Sentiment and politeness are different tasks; the optional Hugging Face sentiment comparison is not a validated tone classifier. The demo stores the optional API key in process-wide state and should only be used in a private, single-user session. Do not expose it as a shared service.
+
+This project is intended for learning, not automated moderation or decisions about customers.
 
 Licensed under the [MIT License](LICENSE).
